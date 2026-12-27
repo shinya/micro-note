@@ -5,7 +5,7 @@ const labels = ref([])
 const isLoading = ref(false)
 
 const fetchLabels = async () => {
-  if (!isTauri) {
+  if (!isTauri()) {
     labels.value = [
       { id: 'mock-1', name: 'タスク', color: '#3B82F6', sort_order: 0 },
       { id: 'mock-2', name: 'コマンド', color: '#EF4444', sort_order: 1 },
@@ -25,7 +25,7 @@ const fetchLabels = async () => {
 }
 
 const saveLabel = async (name, color) => {
-  if (!isTauri) {
+  if (!isTauri()) {
     labels.value.push({
       id: Date.now().toString(),
       name,
@@ -40,7 +40,7 @@ const saveLabel = async (name, color) => {
 }
 
 const updateLabel = async (id, name, color) => {
-  if (!isTauri) {
+  if (!isTauri()) {
     const label = labels.value.find(l => l.id === id)
     if (label) {
       label.name = name
@@ -54,7 +54,7 @@ const updateLabel = async (id, name, color) => {
 }
 
 const deleteLabel = async id => {
-  if (!isTauri) {
+  if (!isTauri()) {
     labels.value = labels.value.filter(l => l.id !== id)
     return
   }
@@ -63,7 +63,7 @@ const deleteLabel = async id => {
   await fetchLabels()
 }
 
-if (isTauri) {
+if (isTauri()) {
   fetchLabels()
 }
 

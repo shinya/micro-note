@@ -8,7 +8,7 @@ const error = ref(undefined)
 
 // 基本的なアクション
 const fetchNotes = async () => {
-  if (!isTauri) {
+  if (!isTauri()) {
     // Not in Tauri, using mock data
     notes.value = [
       {
@@ -54,7 +54,7 @@ const fetchNotes = async () => {
 }
 
 const saveNote = async (content, labelId = undefined) => {
-  if (!isTauri) {
+  if (!isTauri()) {
     const mockNote = {
       id: Date.now().toString(),
       content,
@@ -74,7 +74,7 @@ const saveNote = async (content, labelId = undefined) => {
 }
 
 const updateNoteLabel = async (id, labelId) => {
-  if (!isTauri) {
+  if (!isTauri()) {
     const note = notes.value.find(n => n.id === id)
     if (note) note.label_id = labelId
     return
@@ -85,7 +85,7 @@ const updateNoteLabel = async (id, labelId) => {
 }
 
 const updateFavorite = async (id, isFavorite) => {
-  if (!isTauri) {
+  if (!isTauri()) {
     const note = notes.value.find(n => n.id === id)
     if (note) note.is_favorite = isFavorite
     return
@@ -96,7 +96,7 @@ const updateFavorite = async (id, isFavorite) => {
 }
 
 const deleteNote = async id => {
-  if (!isTauri) {
+  if (!isTauri()) {
     notes.value = notes.value.filter(n => n.id !== id)
     return
   }
@@ -117,7 +117,7 @@ const favoriteNotes = computed(() => {
 })
 
 // 初期化時にメモを取得
-if (isTauri) {
+if (isTauri()) {
   fetchNotes()
 }
 
